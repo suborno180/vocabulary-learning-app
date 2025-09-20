@@ -1,6 +1,6 @@
+
 <!DOCTYPE html>
 <html lang="bn">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,10 +19,7 @@
                         secondary: '#3a0ca3',
                         accent: '#f72585',
                         light: '#f8f9fa',
-                        dark: '#212529',
-                        success: '#4cc9f0',
-                        warning: '#f9c74f',
-                        danger: '#f94144'
+                        dark: '#212529'
                     }
                 }
             }
@@ -30,24 +27,24 @@
     </script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap');
-
+        
         * {
             font-family: 'Tiro Bangla', serif;
         }
-
+        
         .card-hover {
             transition: all 0.3s ease;
         }
-
+        
         .card-hover:hover {
             transform: translateY(-5px);
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
         }
-
+        
         .flip-card {
             perspective: 1000px;
         }
-
+        
         .flip-card-inner {
             position: relative;
             width: 100%;
@@ -55,75 +52,69 @@
             transition: transform 0.6s;
             transform-style: preserve-3d;
         }
-
+        
         .flip-card:hover .flip-card-inner {
             transform: rotateY(180deg);
         }
-
-        .flip-card-front,
-        .flip-card-back {
+        
+        .flip-card-front, .flip-card-back {
             position: absolute;
             width: 100%;
             height: 100%;
             backface-visibility: hidden;
             border-radius: 0.5rem;
         }
-
+        
         .flip-card-back {
             transform: rotateY(180deg);
         }
-
+        
         .fade-in {
             animation: fadeIn 0.5s ease-in;
         }
-
+        
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
-
+        
         .progress-bar {
             transition: width 0.5s ease-in-out;
         }
-
+        
         /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
-
+        
         ::-webkit-scrollbar-track {
             background: #f1f1f1;
             border-radius: 10px;
         }
-
+        
         ::-webkit-scrollbar-thumb {
             background: #4361ee;
             border-radius: 10px;
         }
-
+        
         ::-webkit-scrollbar-thumb:hover {
             background: #3a0ca3;
         }
-
+        
         /* Chapter badge style */
         .chapter-badge {
             transition: all 0.3s ease;
         }
-
+        
         .chapter-badge:hover {
             transform: scale(1.05);
         }
-
+        
         /* 3D card effect */
         .card-3d {
             transform-style: preserve-3d;
         }
-
+        
         .card-3d::before {
             content: '';
             position: absolute;
@@ -131,11 +122,11 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), transparent);
+            background: linear-gradient(45deg, rgba(255,255,255,0.1), transparent);
             border-radius: inherit;
             transform: translateZ(20px);
         }
-
+        
         /* Select2 customization */
         .select2-container--default .select2-selection--multiple {
             border: 1px solid #d1d5db;
@@ -143,13 +134,13 @@
             padding: 0.25rem;
             min-height: 42px;
         }
-
+        
         .select2-container--default.select2-container--focus .select2-selection--multiple {
             border-color: #4361ee;
             outline: 0;
             box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
         }
-
+        
         .select2-container--default .select2-selection--multiple .select2-selection__choice {
             background-color: #4361ee;
             border: 1px solid #4361ee;
@@ -158,63 +149,59 @@
             padding: 0 0.5rem;
             margin-top: 0.25rem;
         }
-
+        
         .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
             color: white;
             margin-right: 0.25rem;
         }
-
-        /* Exam option animation */
-        .option-card {
-            transition: all 0.2s ease;
+        
+        /* Exam result styles */
+        .correct-answer {
+            border-left: 4px solid #10b981;
+            background-color: #f0fdf4;
         }
-
-        .option-card:hover {
-            transform: translateX(5px);
+        
+        .incorrect-answer {
+            border-left: 4px solid #ef4444;
+            background-color: #fef2f2;
         }
-
-        /* Result page animations */
-        @keyframes bounceIn {
-            0% {
-                transform: scale(0.8);
-                opacity: 0;
-            }
-
-            60% {
-                transform: scale(1.05);
-            }
-
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
+        
+        .question-card {
+            transition: all 0.3s ease;
         }
-
-        .bounce-in {
-            animation: bounceIn 0.6s ease-out;
+        
+        .question-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
-
-        /* Pulse animation for correct answers */
-        @keyframes pulse {
-            0% {
-                box-shadow: 0 0 0 0 rgba(76, 201, 240, 0.7);
-            }
-
-            70% {
-                box-shadow: 0 0 0 10px rgba(76, 201, 240, 0);
-            }
-
-            100% {
-                box-shadow: 0 0 0 0 rgba(76, 201, 240, 0);
-            }
+        
+        /* Exam paper style */
+        .exam-paper {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
         }
-
-        .pulse {
-            animation: pulse 1.5s infinite;
+        
+        .question-number {
+            background-color: #4361ee;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .exam-header {
+            border-bottom: 2px solid #4361ee;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
         }
     </style>
 </head>
-
 <body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
     <div class="container mx-auto px-4 py-8">
         <!-- হেডার -->
@@ -235,22 +222,18 @@
                     </h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label for="chapter-name" class="block text-sm font-medium text-gray-700 mb-1">চ্যাপ্টারের
-                                নাম</label>
-                            <input type="text" id="chapter-name"
-                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
-                                placeholder="চ্যাপ্টার-১">
+                            <label for="chapter-name" class="block text-sm font-medium text-gray-700 mb-1">চ্যাপ্টারের নাম</label>
+                            <input type="text" id="chapter-name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition" placeholder="চ্যাপ্টার-১">
                         </div>
                         <div class="flex items-end">
-                            <button id="add-chapter-btn"
-                                class="w-full bg-secondary text-white py-2 px-4 rounded-lg hover:bg-purple-800 focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 transition flex items-center justify-center">
+                            <button id="add-chapter-btn" class="w-full bg-secondary text-white py-2 px-4 rounded-lg hover:bg-purple-800 focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 transition flex items-center justify-center">
                                 <i class="fas fa-plus mr-2"></i> নতুন চ্যাপ্টার
                             </button>
                         </div>
                     </div>
-
+                    
                     <div class="mt-4">
-                        <h3 class="text-md font-medium text-gray-700 mb-2">সব চ্যاپ্টার</h3>
+                        <h3 class="text-md font-medium text-gray-700 mb-2">সব চ্যাপ্টার</h3>
                         <div id="chapters-list" class="flex flex-wrap gap-2">
                             <!-- চ্যাপ্টারগুলো এখানে লোড হবে -->
                         </div>
@@ -266,20 +249,17 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label for="word" class="block text-sm font-medium text-gray-700 mb-1">শব্দ</label>
-                                <input type="text" id="word" required
-                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
+                                <input type="text" id="word" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
                             </div>
                             <div>
                                 <label for="meaning" class="block text-sm font-medium text-gray-700 mb-1">অর্থ</label>
-                                <input type="text" id="meaning" required
-                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
+                                <input type="text" id="meaning" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
                             </div>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label for="language" class="block text-sm font-medium text-gray-700 mb-1">ভাষা</label>
-                                <select id="language"
-                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
+                                <select id="language" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
                                     <option value="english">ইংরেজি</option>
                                     <option value="spanish">স্প্যানিশ</option>
                                     <option value="french">ফরাসি</option>
@@ -290,16 +270,13 @@
                                 </select>
                             </div>
                             <div>
-                                <label for="chapter"
-                                    class="block text-sm font-medium text-gray-700 mb-1">চ্যাপ্টার</label>
-                                <select id="chapter"
-                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
+                                <label for="chapter" class="block text-sm font-medium text-gray-700 mb-1">চ্যাপ্টার</label>
+                                <select id="chapter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
                                     <!-- চ্যাপ্টার অপশনগুলো এখানে লোড হবে -->
                                 </select>
                             </div>
                         </div>
-                        <button type="submit"
-                            class="w-full bg-primary text-white py-3 px-4 rounded-lg hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition flex items-center justify-center">
+                        <button type="submit" class="w-full bg-primary text-white py-3 px-4 rounded-lg hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition flex items-center justify-center">
                             <i class="fas fa-save mr-2"></i> শব্দ সংরক্ষণ করুন
                         </button>
                     </form>
@@ -319,20 +296,15 @@
                         </p>
                     </div>
                     <div>
-                        <label for="import-data" class="block text-sm font-medium text-gray-700 mb-1">শব্দ
-                            তালিকা</label>
-                        <textarea id="import-data" rows="5"
-                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
-                            placeholder="Hello=হ্যালো&#10;Good=ভাল&#10;Water=পানি"></textarea>
+                        <label for="import-data" class="block text-sm font-medium text-gray-700 mb-1">শব্দ তালিকা</label>
+                        <textarea id="import-data" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition" placeholder="Hello=হ্যালো&#10;Good=ভাল&#10;Water=পানি"></textarea>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                         <div>
-                            <label for="import-language"
-                                class="block text-sm font-medium text-gray-700 mb-1">ভাষা</label>
-                            <select id="import-language"
-                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
+                            <label for="import-language" class="block text-sm font-medium text-gray-700 mb-1">ভাষা</label>
+                            <select id="import-language" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
                                 <option value="english">ইংরেজি</option>
-                                <option value="spanish">س্প্যানিশ</option>
+                                <option value="spanish">স্প্যানিশ</option>
                                 <option value="french">ফরাসি</option>
                                 <option value="german">জার্মান</option>
                                 <option value="japanese">জাপানি</option>
@@ -341,16 +313,13 @@
                             </select>
                         </div>
                         <div>
-                            <label for="import-chapter"
-                                class="block text-sm font-medium text-gray-700 mb-1">চ্যাপ্টার</label>
-                            <select id="import-chapter"
-                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
+                            <label for="import-chapter" class="block text-sm font-medium text-gray-700 mb-1">চ্যাপ্টার</label>
+                            <select id="import-chapter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
                                 <!-- চ্যাপ্টার অপশনগুলো এখানে লোড হবে -->
                             </select>
                         </div>
                     </div>
-                    <button id="import-btn"
-                        class="w-full bg-accent text-white py-3 px-4 rounded-lg hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 transition mt-4 flex items-center justify-center">
+                    <button id="import-btn" class="w-full bg-accent text-white py-3 px-4 rounded-lg hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 transition mt-4 flex items-center justify-center">
                         <i class="fas fa-upload mr-2"></i> ডেটা ইম্পোর্ট করুন
                     </button>
                 </div>
@@ -364,32 +333,27 @@
                         <h2 class="text-xl font-semibold text-primary flex items-center">
                             <i class="fas fa-book mr-2"></i> আপনার শব্দসমূহ
                         </h2>
-                        <span id="vocab-count"
-                            class="bg-primary text-white text-sm font-semibold px-3 py-1 rounded-full">0</span>
+                        <span id="vocab-count" class="bg-primary text-white text-sm font-semibold px-3 py-1 rounded-full">0</span>
                     </div>
-
+                    
                     <div class="mb-4">
-                        <label for="filter-chapter" class="block text-sm font-medium text-gray-700 mb-1">চ্যাপ্টার
-                            ফিল্টার</label>
-                        <select id="filter-chapter"
-                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
+                        <label for="filter-chapter" class="block text-sm font-medium text-gray-700 mb-1">চ্যাপ্টার ফিল্টার</label>
+                        <select id="filter-chapter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
                             <option value="all">সব চ্যাপ্টার</option>
                             <!-- চ্যাপ্টার অপশনগুলো এখানে লোড হবে -->
                         </select>
                     </div>
-
+                    
                     <div class="mb-4 flex space-x-2">
-                        <button id="exam-btn"
-                            class="flex-1 bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition flex items-center justify-center">
+                        <button id="exam-btn" class="flex-1 bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition flex items-center justify-center">
                             <i class="fas fa-play-circle mr-2"></i> পরীক্ষা শুরু
                         </button>
-                        <button id="clear-all-btn"
-                            class="bg-red-500 text-white py-2 px-4 rounded-lg hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition flex items-center justify-center">
+                        <button id="clear-all-btn" class="bg-red-500 text-white py-2 px-4 rounded-lg hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition flex items-center justify-center">
                             <i class="fas fa-trash-alt"></i>
                         </button>
                     </div>
-
-                    <div id="vocab-list" class="space-y-3 max-h-[80vh] overflow-y-auto pr-2">
+                    
+                    <div id="vocab-list" class="space-y-3 max-h-[500px] overflow-y-auto pr-2">
                         <!-- শব্দগুলো এখানে লোড হবে -->
                         <div class="text-center py-8 text-gray-500">
                             <i class="fas fa-inbox text-4xl mb-2"></i>
@@ -401,28 +365,24 @@
         </main>
 
         <!-- চ্যাপ্টার নির্বাচন মডাল -->
-        <div id="chapter-select-modal"
-            class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50 hidden fade-in">
+        <div id="chapter-select-modal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50 hidden fade-in">
             <div class="bg-white p-6 rounded-xl shadow-2xl w-11/12 md:w-3/4 lg:w-1/2">
                 <h2 class="text-2xl font-semibold text-primary mb-4 flex items-center">
                     <i class="fas fa-folder-open mr-2"></i> পরীক্ষার জন্য চ্যাপ্টার নির্বাচন করুন
                 </h2>
-
+                
                 <div class="mb-6">
-                    <label for="exam-chapters" class="block text-sm font-medium text-gray-700 mb-2">চ্যাপ্টার নির্বাচন
-                        করুন (একাধিক নির্বাচন করা যাবে)</label>
+                    <label for="exam-chapters" class="block text-sm font-medium text-gray-700 mb-2">চ্যাপ্টার নির্বাচন করুন (একাধিক নির্বাচন করা যাবে)</label>
                     <select id="exam-chapters" class="w-full" multiple="multiple">
                         <!-- চ্যাপ্টার অপশনগুলো এখানে লোড হবে -->
                     </select>
                 </div>
-
+                
                 <div class="flex justify-between pt-4 border-t border-gray-200">
-                    <button id="cancel-exam"
-                        class="bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition flex items-center">
+                    <button id="cancel-exam" class="bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition flex items-center">
                         <i class="fas fa-times mr-2"></i> বাতিল
                     </button>
-                    <button id="start-exam-confirm"
-                        class="bg-primary text-white py-2 px-4 rounded-lg hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition flex items-center">
+                    <button id="start-exam-confirm" class="bg-primary text-white py-2 px-4 rounded-lg hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition flex items-center">
                         পরীক্ষা শুরু <i class="fas fa-play-circle ml-2"></i>
                     </button>
                 </div>
@@ -430,63 +390,53 @@
         </div>
 
         <!-- পরীক্ষা মোড মডাল -->
-        <div id="exam-modal"
-            class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50 hidden fade-in">
-            <div
-                class="bg-white p-6 rounded-xl shadow-2xl w-11/12 md:w-3/4 lg:w-2/3 max-h-[90vh] overflow-hidden flex flex-col">
-                <div class="flex justify-between items-center mb-4">
-                    <h2 class="text-2xl font-semibold text-primary flex items-center">
-                        <i class="fas fa-pencil-alt mr-2"></i> ভোকাবুলারি পরীক্ষা
-                    </h2>
-                    <div class="flex items-center">
-                        <span id="exam-progress" class="text-sm font-semibold text-gray-600 mr-4">প্রশ্ন 1/10</span>
-                        <button id="close-exam" class="text-gray-500 hover:text-gray-700 bg-gray-100 p-2 rounded-full">
-                            <i class="fas fa-times"></i>
-                        </button>
+        <div id="exam-modal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50 hidden fade-in">
+            <div class="bg-white p-8 rounded-xl shadow-2xl w-11/12 md:w-4/5 lg:w-3/4 max-h-[90vh] overflow-hidden flex flex-col">
+                <div class="exam-header mb-6">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-2xl font-semibold text-primary flex items-center">
+                            <i class="fas fa-pencil-alt mr-2"></i> ভোকাবুলারি পরীক্ষা
+                        </h2>
+                        <div class="flex items-center">
+                            <button id="close-exam" class="text-gray-500 hover:text-gray-700 bg-gray-100 p-2 rounded-full">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <p id="exam-chapters-info" class="text-sm text-gray-600"></p>
                     </div>
                 </div>
-
-                <div class="mb-2">
-                    <p id="exam-chapters-info" class="text-sm text-gray-600"></p>
-                </div>
-
-                <!-- প্রোগ্রেস বার -->
-                <div class="w-full bg-gray-200 rounded-full h-2.5 mb-6">
-                    <div id="progress-bar" class="bg-primary h-2.5 rounded-full progress-bar" style="width: 10%"></div>
-                </div>
-
-                <div id="exam-container" class="space-y-4 overflow-y-auto flex-1 pr-2">
+                
+                <div id="exam-container" class="exam-paper overflow-y-auto flex-1 pr-2">
                     <!-- পরীক্ষার প্রশ্নগুলো এখানে লোড হবে -->
                 </div>
-
-                <div class="mt-6 flex justify-between pt-4 border-t border-gray-200">
-                    <button id="prev-question"
-                        class="bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition flex items-center">
-                        <i class="fas fa-arrow-left mr-2"></i> পূর্ববর্তী
-                    </button>
-                    <button id="next-question"
-                        class="bg-primary text-white py-2 px-4 rounded-lg hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition flex items-center">
-                        পরবর্তী <i class="fas fa-arrow-right ml-2"></i>
+                
+                <div class="mt-6 flex justify-center pt-4 border-t border-gray-200">
+                    <button id="submit-exam" class="bg-primary text-white py-3 px-6 rounded-lg hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition flex items-center">
+                        পরীক্ষা শেষ করুন <i class="fas fa-check-circle ml-2"></i>
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- ফলাফল মডাল -->
-        <div id="result-modal"
-            class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50 hidden fade-in">
-            <div class="bg-white p-8 rounded-xl shadow-2xl w-11/12 md:w-4/5 lg:w-3/4 max-h-[90vh] overflow-y-auto">
-                <h2 class="text-3xl font-semibold text-center text-primary mb-6 flex items-center justify-center">
-                    <i class="fas fa-medal mr-3"></i> আপনার পরীক্ষার ফলাফল
+        <div id="result-modal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50 hidden fade-in">
+            <div class="bg-white p-6 rounded-xl shadow-2xl w-11/12 md:w-3/4 lg:w-2/3 max-h-[90vh] overflow-hidden flex flex-col">
+                <h2 class="text-2xl font-semibold text-center text-primary mb-6 flex items-center justify-center">
+                    <i class="fas fa-medal mr-2"></i> আপনার পরীক্ষার ফলাফল
                 </h2>
-
-                <div id="result-content" class="text-center">
-                    <!-- ফলাফল এখানে দেখানো হবে -->
+                
+                <div id="result-summary" class="text-center mb-6 p-4 bg-blue-50 rounded-lg">
+                    <!-- সারাংশ ফলাফল এখানে দেখানো হবে -->
                 </div>
-
-                <div class="mt-8 text-center">
-                    <button id="close-result"
-                        class="bg-primary text-white py-3 px-8 rounded-lg hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition flex items-center justify-center mx-auto">
+                
+                <div id="result-content" class="overflow-y-auto pr-2 flex-1">
+                    <!-- বিস্তারিত ফলাফল এখানে দেখানো হবে -->
+                </div>
+                
+                <div class="mt-6 text-center pt-4 border-t border-gray-200">
+                    <button id="close-result" class="bg-primary text-white py-3 px-6 rounded-lg hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition flex items-center justify-center mx-auto">
                         <i class="fas fa-check-circle mr-2"></i> ঠিক আছে
                     </button>
                 </div>
@@ -508,13 +458,10 @@
         const examModal = document.getElementById('exam-modal');
         const closeExam = document.getElementById('close-exam');
         const examContainer = document.getElementById('exam-container');
-        const prevQuestionBtn = document.getElementById('prev-question');
-        const nextQuestionBtn = document.getElementById('next-question');
         const resultModal = document.getElementById('result-modal');
         const resultContent = document.getElementById('result-content');
+        const resultSummary = document.getElementById('result-summary');
         const closeResult = document.getElementById('close-result');
-        const examProgress = document.getElementById('exam-progress');
-        const progressBar = document.getElementById('progress-bar');
         const importData = document.getElementById('import-data');
         const importLanguage = document.getElementById('import-language');
         const importChapter = document.getElementById('import-chapter');
@@ -528,35 +475,32 @@
         const startExamConfirmBtn = document.getElementById('start-exam-confirm');
         const cancelExamBtn = document.getElementById('cancel-exam');
         const examChaptersInfo = document.getElementById('exam-chapters-info');
+        const submitExamBtn = document.getElementById('submit-exam');
 
         // State variables
-        let currentQuestion = 0;
         let userAnswers = [];
         let examQuestions = [];
         let examStarted = false;
         let currentChapter = 'all';
         let selectedExamChapters = [];
-        let examResults = [];
 
         // Initialize the app
         document.addEventListener('DOMContentLoaded', () => {
             loadChapters();
             loadVocabList();
-
+            
             // Initialize Select2
             $(examChaptersSelect).select2({
                 placeholder: "চ্যাপ্টার নির্বাচন করুন",
                 allowClear: true,
                 width: '100%'
             });
-
+            
             // Event listeners
             vocabForm.addEventListener('submit', addNewWord);
             examBtn.addEventListener('click', showChapterSelectModal);
             clearAllBtn.addEventListener('click', clearAllWords);
             closeExam.addEventListener('click', closeExamModal);
-            prevQuestionBtn.addEventListener('click', showPrevQuestion);
-            nextQuestionBtn.addEventListener('click', showNextQuestion);
             closeResult.addEventListener('click', () => resultModal.classList.add('hidden'));
             importBtn.addEventListener('click', importVocabulary);
             addChapterBtn.addEventListener('click', addNewChapter);
@@ -566,7 +510,8 @@
             });
             startExamConfirmBtn.addEventListener('click', startExam);
             cancelExamBtn.addEventListener('click', () => chapterSelectModal.classList.add('hidden'));
-
+            submitExamBtn.addEventListener('click', finishExam);
+            
             // Prevent right-click context menu during exam
             document.addEventListener('contextmenu', (e) => {
                 if (examStarted) {
@@ -574,7 +519,7 @@
                     return false;
                 }
             });
-
+            
             // Prevent F12 key during exam
             document.addEventListener('keydown', (e) => {
                 if (examStarted && e.key === 'F12') {
@@ -587,21 +532,21 @@
         // Show chapter selection modal
         function showChapterSelectModal() {
             const vocabularies = JSON.parse(localStorage.getItem('vocabularies')) || [];
-
+            
             if (vocabularies.length < 3) {
                 showNotification('পরীক্ষা শুরু করতে কমপক্ষে ৩টি শব্দ প্রয়োজন', 'error');
                 return;
             }
-
+            
             // Load chapters into the select2 dropdown
             const chapters = JSON.parse(localStorage.getItem('chapters')) || ['সাধারণ'];
-            examChaptersSelect.innerHTML = chapters.map(chapter =>
+            examChaptersSelect.innerHTML = chapters.map(chapter => 
                 `<option value="${chapter}">${chapter}</option>`
             ).join('');
-
+            
             // Select all chapters by default
             $(examChaptersSelect).val(chapters).trigger('change');
-
+            
             // Show the modal
             chapterSelectModal.classList.remove('hidden');
         }
@@ -609,10 +554,10 @@
         // Load chapters from localStorage
         function loadChapters() {
             const chapters = JSON.parse(localStorage.getItem('chapters')) || ['সাধারণ'];
-
+            
             // Update chapter select options
             updateChapterSelects(chapters);
-
+            
             // Update chapters list
             chaptersList.innerHTML = '';
             chapters.forEach(chapter => {
@@ -626,7 +571,7 @@
                 `;
                 chaptersList.appendChild(chapterBadge);
             });
-
+            
             // Add event listeners to delete buttons
             document.querySelectorAll('.delete-chapter').forEach(btn => {
                 btn.addEventListener('click', (e) => {
@@ -639,7 +584,7 @@
         // Update chapter select elements
         function updateChapterSelects(chapters) {
             const options = chapters.map(chapter => `<option value="${chapter}">${chapter}</option>`).join('');
-
+            
             chapterSelect.innerHTML = options;
             importChapter.innerHTML = options;
             filterChapter.innerHTML = `<option value="all">সব চ্যাপ্টার</option>${options}`;
@@ -648,22 +593,22 @@
         // Add a new chapter
         function addNewChapter() {
             const chapterName = chapterNameInput.value.trim();
-
+            
             if (!chapterName) {
                 showNotification('দয়া করে একটি চ্যাপ্টার নাম লিখুন', 'error');
                 return;
             }
-
+            
             const chapters = JSON.parse(localStorage.getItem('chapters')) || ['সাধারণ'];
-
+            
             if (chapters.includes(chapterName)) {
                 showNotification('এই নামের একটি চ্যাপ্টার ইতিমধ্যে আছে', 'error');
                 return;
             }
-
+            
             chapters.push(chapterName);
             localStorage.setItem('chapters', JSON.stringify(chapters));
-
+            
             chapterNameInput.value = '';
             showNotification('চ্যাপ্টারটি সফলভাবে যোগ করা হয়েছে!', 'success');
             loadChapters();
@@ -675,29 +620,29 @@
                 showNotification('সাধারণ চ্যাপ্টার মুছে ফেলা যাবে না', 'error');
                 return;
             }
-
+            
             const vocabularies = JSON.parse(localStorage.getItem('vocabularies')) || [];
             const chapterVocabularies = vocabularies.filter(v => v.chapter === chapterName);
-
+            
             if (chapterVocabularies.length > 0) {
                 if (!confirm(`এই চ্যাপ্টারে ${chapterVocabularies.length}টি শব্দ আছে। আপনি কি নিশ্চিত যে আপনি এই চ্যাপ্টারটি মুছতে চান?`)) {
                     return;
                 }
-
+                
                 // Move vocabularies to default chapter
                 vocabularies.forEach(v => {
                     if (v.chapter === chapterName) {
                         v.chapter = 'সাধারণ';
                     }
                 });
-
+                
                 localStorage.setItem('vocabularies', JSON.stringify(vocabularies));
             }
-
+            
             const chapters = JSON.parse(localStorage.getItem('chapters')) || ['সাধারণ'];
             const updatedChapters = chapters.filter(c => c !== chapterName);
             localStorage.setItem('chapters', JSON.stringify(updatedChapters));
-
+            
             showNotification('চ্যাপ্টারটি মুছে ফেলা হয়েছে', 'success');
             loadChapters();
             loadVocabList();
@@ -706,17 +651,17 @@
         // Load vocabulary list from localStorage
         function loadVocabList() {
             const vocabularies = JSON.parse(localStorage.getItem('vocabularies')) || [];
-
+            
             // Filter by chapter if needed
-            const filteredVocabularies = currentChapter === 'all'
-                ? vocabularies
+            const filteredVocabularies = currentChapter === 'all' 
+                ? vocabularies 
                 : vocabularies.filter(v => v.chapter === currentChapter);
-
+            
             vocabList.innerHTML = '';
-
+            
             // Update count
             vocabCount.textContent = filteredVocabularies.length;
-
+            
             if (filteredVocabularies.length === 0) {
                 vocabList.innerHTML = `
                     <div class="text-center py-8 text-gray-500">
@@ -726,7 +671,7 @@
                 `;
                 return;
             }
-
+            
             filteredVocabularies.forEach((vocab, index) => {
                 const vocabItem = document.createElement('div');
                 vocabItem.className = 'flip-card h-24';
@@ -755,7 +700,7 @@
                 `;
                 vocabList.appendChild(vocabItem);
             });
-
+            
             // Add event listeners to delete buttons
             document.querySelectorAll('.delete-btn').forEach(btn => {
                 btn.addEventListener('click', (e) => {
@@ -773,30 +718,30 @@
         // Add a new word to the list
         function addNewWord(e) {
             e.preventDefault();
-
+            
             const word = wordInput.value.trim();
             const meaning = meaningInput.value.trim();
             const language = languageSelect.value;
             const chapter = chapterSelect.value;
-
+            
             if (!word || !meaning) {
                 showNotification('দয়া করে শব্দ এবং অর্থ উভয়ই প্রদান করুন', 'error');
                 return;
             }
-
+            
             const vocabularies = JSON.parse(localStorage.getItem('vocabularies')) || [];
-            vocabularies.push({
+            vocabularies.push({ 
                 id: generateId(),
-                word,
-                meaning,
-                language,
-                chapter
+                word, 
+                meaning, 
+                language, 
+                chapter 
             });
             localStorage.setItem('vocabularies', JSON.stringify(vocabularies));
-
+            
             wordInput.value = '';
             meaningInput.value = '';
-
+            
             showNotification('শব্দটি সফলভাবে যোগ করা হয়েছে!', 'success');
             loadVocabList();
         }
@@ -822,43 +767,42 @@
         function startExam() {
             // Get selected chapters
             selectedExamChapters = $(examChaptersSelect).val();
-
+            
             if (!selectedExamChapters || selectedExamChapters.length === 0) {
                 showNotification('দয়া করে কমপক্ষে একটি চ্যাপ্টার নির্বাচন করুন', 'error');
                 return;
             }
-
+            
             const vocabularies = JSON.parse(localStorage.getItem('vocabularies')) || [];
-
+            
             // Filter by selected chapters
             const filteredVocabularies = vocabularies.filter(v => selectedExamChapters.includes(v.chapter));
-
+            
             if (filteredVocabularies.length < 3) {
                 showNotification('নির্বাচিত চ্যাপ্টারে কমপক্ষে ৩টি শব্দ প্রয়োজন', 'error');
                 return;
             }
-
+            
             // Close chapter selection modal
             chapterSelectModal.classList.add('hidden');
-
+            
             // Reset exam state
-            currentQuestion = 0;
             userAnswers = [];
             examQuestions = generateExamQuestions(filteredVocabularies);
             examStarted = true;
-
+            
             // Disable right-click and devtools
             disableExamCheats();
-
+            
             // Show exam info
             examChaptersInfo.textContent = `চ্যাপ্টার: ${selectedExamChapters.join(', ')}`;
-
+            
             // Show exam modal
             examModal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
-
-            // Display first question
-            showQuestion();
+            
+            // Display all questions at once
+            showAllQuestions();
         }
 
         // Close exam modal
@@ -875,7 +819,7 @@
         function disableExamCheats() {
             // Disable right-click
             document.addEventListener('contextmenu', preventExamDefaults);
-
+            
             // Disable F12, Ctrl+Shift+I, Ctrl+Shift+C, etc.
             document.addEventListener('keydown', preventExamKeys);
         }
@@ -908,11 +852,11 @@
             }
         }
 
-        // Generate exam questions from vocabularies (max 10 per chapter)
+        // Generate exam questions from vocabularies
         function generateExamQuestions(vocabularies) {
             const questions = [];
-            examResults = []; // Reset exam results
-
+            const questionsPerChapter = 10;
+            
             // Group vocabularies by chapter
             const vocabByChapter = {};
             vocabularies.forEach(vocab => {
@@ -921,241 +865,173 @@
                 }
                 vocabByChapter[vocab.chapter].push(vocab);
             });
-
-            // For each chapter, take up to 10 random words
-            for (const chapter in vocabByChapter) {
-                const chapterVocab = [...vocabByChapter[chapter]];
-                // Shuffle the chapter vocabulary
-                chapterVocab.sort(() => Math.random() - 0.5);
-
-                // Take up to 10 words from this chapter
-                const maxQuestions = Math.min(10, chapterVocab.length);
-                const selectedVocab = chapterVocab.slice(0, maxQuestions);
-
-                // Create questions for each selected word
-                selectedVocab.forEach(vocab => {
-                    // Create multiple choice options
-                    const options = [vocab.meaning];
-
-                    // Add random wrong answers from the same chapter
-                    while (options.length < 4) {
-                        const randomVocab = chapterVocab[Math.floor(Math.random() * chapterVocab.length)];
-                        if (!options.includes(randomVocab.meaning) && randomVocab.meaning !== vocab.meaning) {
-                            options.push(randomVocab.meaning);
+            
+            // For each selected chapter, take up to 10 words
+            selectedExamChapters.forEach(chapter => {
+                if (vocabByChapter[chapter]) {
+                    const chapterVocab = [...vocabByChapter[chapter]].sort(() => Math.random() - 0.5);
+                    const examVocab = chapterVocab.slice(0, Math.min(questionsPerChapter, chapterVocab.length));
+                    
+                    examVocab.forEach(vocab => {
+                        // Create multiple choice options
+                        const options = [vocab.meaning];
+                        
+                        // Add random wrong answers from the same chapter
+                        while (options.length < 4) {
+                            const randomVocab = vocabByChapter[chapter][Math.floor(Math.random() * vocabByChapter[chapter].length)];
+                            if (!options.includes(randomVocab.meaning) && randomVocab.meaning !== vocab.meaning) {
+                                options.push(randomVocab.meaning);
+                            }
                         }
-                    }
-
-                    // Shuffle the options
-                    options.sort(() => Math.random() - 0.5);
-
-                    questions.push({
-                        word: vocab.word,
-                        correctAnswer: vocab.meaning,
-                        options: options,
-                        chapter: vocab.chapter
+                        
+                        // Shuffle the options
+                        options.sort(() => Math.random() - 0.5);
+                        
+                        questions.push({
+                            word: vocab.word,
+                            correctAnswer: vocab.meaning,
+                            options: options,
+                            chapter: vocab.chapter
+                        });
+                        
+                        userAnswers.push(null);
                     });
-
-                    userAnswers.push(null);
-                });
-            }
-
+                }
+            });
+            
             // Shuffle all questions
-            questions.sort(() => Math.random() - 0.5);
-
-            return questions;
+            return questions.sort(() => Math.random() - 0.5);
         }
 
-        // Display current question
-        function showQuestion() {
+        // Display all questions at once
+        function showAllQuestions() {
             if (examQuestions.length === 0) return;
-
-            const question = examQuestions[currentQuestion];
-
-            // Update progress
-            examProgress.textContent = `প্রশ্ন ${currentQuestion + 1}/${examQuestions.length}`;
-            progressBar.style.width = `${((currentQuestion + 1) / examQuestions.length) * 100}%`;
-
-            examContainer.innerHTML = `
+            
+            let examHTML = `
                 <div class="mb-6 text-center">
-                    <p class="text-xl font-semibold text-primary mb-2">প্রশ্ন ${currentQuestion + 1}</p>
-                    <p class="text-sm text-gray-600 mb-1">চ্যাপ্টার: ${question.chapter}</p>
-                    <p class="text-2xl mt-2 font-bold text-dark">"${question.word}" এর অর্থ কি?</p>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    ${question.options.map((option, index) => `
-                        <div class="flex items-center bg-gray-50 p-4 rounded-lg border border-gray-200 hover:border-primary cursor-pointer transition option-card">
-                            <input type="radio" id="option-${index}" name="answer" value="${option}" 
-                                ${userAnswers[currentQuestion] === option ? 'checked' : ''}
-                                class="h-5 w-5 text-primary focus:ring-primary border-gray-300">
-                            <label for="option-${index}" class="ml-3 block text-gray-900 cursor-pointer flex-1">${option}</label>
-                        </div>
-                    `).join('')}
+                    <h3 class="text-xl font-semibold text-primary">পরীক্ষার প্রশ্নপত্র</h3>
+                    <p class="text-gray-600">মোট প্রশ্ন: ${examQuestions.length}টি</p>
                 </div>
             `;
-
+            
+            examQuestions.forEach((question, index) => {
+                examHTML += `
+                    <div class="mb-6 p-4 border-b border-gray-200">
+                        <div class="flex items-start mb-3">
+                            <div class="question-number">${index + 1}</div>
+                            <p class="text-lg font-medium text-dark flex-1">"${question.word}" শব্দটির অর্থ কি?</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-10">
+                            ${question.options.map((option, optIndex) => `
+                                <div class="flex items-center bg-gray-50 p-3 rounded-lg border border-gray-200 hover:border-primary cursor-pointer transition option-card">
+                                    <input type="radio" id="q${index}-option-${optIndex}" name="answer-${index}" value="${option}" 
+                                        ${userAnswers[index] === option ? 'checked' : ''}
+                                        class="h-4 w-4 text-primary focus:ring-primary border-gray-300">
+                                    <label for="q${index}-option-${optIndex}" class="ml-3 block text-gray-900 cursor-pointer flex-1">${option}</label>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2 ml-10">চ্যাপ্টার: ${question.chapter}</p>
+                    </div>
+                `;
+            });
+            
+            examContainer.innerHTML = examHTML;
+            
             // Add event listeners to option cards
             document.querySelectorAll('.option-card').forEach(card => {
                 card.addEventListener('click', () => {
                     const radio = card.querySelector('input[type="radio"]');
                     radio.checked = true;
-                    userAnswers[currentQuestion] = radio.value;
+                    
+                    // Extract question number from the ID
+                    const idParts = radio.id.split('-');
+                    const qIndex = parseInt(idParts[0].substring(1));
+                    
+                    userAnswers[qIndex] = radio.value;
                 });
             });
-
+            
             // Add event listeners to radio buttons
-            document.querySelectorAll('input[name="answer"]').forEach(radio => {
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
                 radio.addEventListener('change', (e) => {
-                    userAnswers[currentQuestion] = e.target.value;
+                    // Extract question number from the ID
+                    const idParts = e.target.id.split('-');
+                    const qIndex = parseInt(idParts[0].substring(1));
+                    
+                    userAnswers[qIndex] = e.target.value;
                 });
             });
-
-            // Update navigation buttons
-            prevQuestionBtn.disabled = currentQuestion === 0;
-
-            // Change next button to submit on last question
-            if (currentQuestion === examQuestions.length - 1) {
-                nextQuestionBtn.innerHTML = 'পরীক্ষা শেষ করুন <i class="fas fa-check-circle ml-2"></i>';
-                nextQuestionBtn.onclick = finishExam;
-            } else {
-                nextQuestionBtn.innerHTML = 'পরবর্তী <i class="fas fa-arrow-right ml-2"></i>';
-                nextQuestionBtn.onclick = showNextQuestion;
-            }
-        }
-
-        // Show previous question
-        function showPrevQuestion() {
-            if (currentQuestion > 0) {
-                currentQuestion--;
-                showQuestion();
-            }
-        }
-
-        // Show next question
-        function showNextQuestion() {
-            if (currentQuestion < examQuestions.length - 1) {
-                currentQuestion++;
-                showQuestion();
-            }
         }
 
         // Finish the exam and show results
         function finishExam() {
             let score = 0;
-
-            // Calculate results
-            examResults = examQuestions.map((question, index) => {
+            const results = [];
+            
+            examQuestions.forEach((question, index) => {
                 const isCorrect = userAnswers[index] === question.correctAnswer;
-                if (isCorrect) score++;
-
-                return {
+                if (isCorrect) {
+                    score++;
+                }
+                
+                results.push({
                     question: question.word,
                     correctAnswer: question.correctAnswer,
                     userAnswer: userAnswers[index],
                     isCorrect: isCorrect,
                     chapter: question.chapter
-                };
+                });
             });
-
+            
             const percentage = (score / examQuestions.length) * 100;
-            const incorrectAnswers = examResults.filter(result => !result.isCorrect);
-
-            let resultHTML = `
-                <div class="mb-8 bounce-in">
-                    <p class="text-5xl font-bold ${percentage >= 70 ? 'text-success' : 'text-danger'} mb-2">${percentage.toFixed(0)}%</p>
-                    <p class="text-xl mb-1">আপনি ${examQuestions.length} টির মধ্যে ${score} টি সঠিক উত্তর দিয়েছেন</p>
-                    <p class="text-sm text-gray-600">চ্যাপ্টার: ${selectedExamChapters.join(', ')}</p>
+            
+            // Show result summary
+            resultSummary.innerHTML = `
+                <div class="mb-4">
+                    <p class="text-5xl font-bold ${percentage >= 70 ? 'text-green-600' : 'text-red-600'} mb-2">${percentage.toFixed(0)}%</p>
+                    <p class="text-lg">আপনি ${examQuestions.length} টির মধ্যে ${score} টি সঠিক উত্তর দিয়েছেন</p>
+                    <p class="text-sm text-gray-600 mt-1">চ্যাপ্টার: ${selectedExamChapters.join(', ')}</p>
                 </div>
             `;
-
-            if (incorrectAnswers.length > 0) {
-                resultHTML += `
-                    <div class="bg-red-50 p-6 rounded-lg mb-6 text-left bounce-in">
-                        <p class="font-semibold text-red-800 mb-4 text-xl flex items-center">
-                            <i class="fas fa-exclamation-triangle mr-2"></i>ভুল উত্তরগুলো দেখুন:
-                        </p>
-                        <div class="space-y-4">
-                `;
-
-                incorrectAnswers.forEach((result, index) => {
-                    resultHTML += `
-                        <div class="p-4 bg-white rounded-lg border border-red-200">
-                            <p class="font-semibold text-lg text-dark mb-2">${index + 1}. "${result.question}"</p>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-                                <div class="p-2 bg-red-100 rounded">
-                                    <p class="text-sm text-red-700 font-semibold">আপনার উত্তর:</p>
-                                    <p class="text-red-800">${result.userAnswer || 'উত্তর দেওয়া হয়নি'}</p>
+            
+            // Show detailed results
+            resultContent.innerHTML = `
+                <h3 class="text-xl font-semibold text-primary mb-4">বিস্তারিত ফলাফল:</h3>
+                <div class="space-y-4">
+                    ${results.map((result, index) => `
+                        <div class="question-card p-4 rounded-lg border ${result.isCorrect ? 'correct-answer' : 'incorrect-answer'}">
+                            <div class="flex justify-between items-start mb-2">
+                                <p class="font-semibold">প্রশ্ন ${index + 1}: "${result.question}"</p>
+                                <span class="text-xs bg-${result.isCorrect ? 'green' : 'red'}-100 text-${result.isCorrect ? 'green' : 'red'}-800 px-2 py-1 rounded-full">
+                                    ${result.isCorrect ? 'সঠিক' : 'ভুল'}
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                                <div>
+                                    <p class="text-gray-600">আপনার উত্তর:</p>
+                                    <p class="${result.isCorrect ? 'text-green-700 font-medium' : 'text-red-700'}">${result.userAnswer || 'কোন উত্তর দেওয়া হয়নি'}</p>
                                 </div>
-                                <div class="p-2 bg-green-100 rounded pulse">
-                                    <p class="text-sm text-green-700 font-semibold">সঠিক উত্তর:</p>
-                                    <p class="text-green-800">${result.correctAnswer}</p>
+                                <div>
+                                    <p class="text-gray-600">সঠিক উত্তর:</p>
+                                    <p class="text-green-700 font-medium">${result.correctAnswer}</p>
                                 </div>
                             </div>
-                            <p class="text-xs text-gray-600 mt-2">চ্যাপ্টার: ${result.chapter}</p>
+                            <p class="text-xs text-gray-500 mt-2">চ্যাপ্টার: ${result.chapter}</p>
                         </div>
-                    `;
-                });
-
-                resultHTML += `
-                        </div>
-                    </div>
-                `;
-            } else {
-                resultHTML += `
-                    <div class="bg-green-50 p-6 rounded-lg mb-6 bounce-in">
-                        <p class="font-semibold text-green-800 text-xl flex items-center justify-center">
-                            <i class="fas fa-check-circle mr-2"></i>অভিনন্দন! আপনি সব প্রশ্নের সঠিক উত্তর দিয়েছেন
-                        </p>
-                    </div>
-                `;
-            }
-
-            // Add chapter-wise performance
-            const chapterPerformance = {};
-            examResults.forEach(result => {
-                if (!chapterPerformance[result.chapter]) {
-                    chapterPerformance[result.chapter] = { total: 0, correct: 0 };
-                }
-                chapterPerformance[result.chapter].total++;
-                if (result.isCorrect) {
-                    chapterPerformance[result.chapter].correct++;
-                }
-            });
-
-            resultHTML += `
-                <div class="bg-blue-50 p-6 rounded-lg bounce-in">
-                    <p class="font-semibold text-blue-800 mb-4 text-xl flex items-center">
-                        <i class="fas fa-chart-pie mr-2"></i>চ্যাপ্টার ভিত্তিক performance:
-                    </p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            `;
-
-            for (const chapter in chapterPerformance) {
-                const perf = chapterPerformance[chapter];
-                const chapterPercentage = (perf.correct / perf.total) * 100;
-
-                resultHTML += `
-                    <div class="bg-white p-4 rounded-lg border border-blue-200">
-                        <p class="font-semibold text-blue-700">${chapter}</p>
-                        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2">
-                            <div class="bg-blue-600 h-2.5 rounded-full" style="width: ${chapterPercentage}%"></div>
-                        </div>
-                        <p class="text-sm text-gray-600 mt-1">${perf.correct}/${perf.total} (${chapterPercentage.toFixed(0)}%)</p>
-                    </div>
-                `;
-            }
-
-            resultHTML += `
-                    </div>
+                    `).join('')}
                 </div>
             `;
-
-            resultContent.innerHTML = resultHTML;
-
+            
             examModal.classList.add('hidden');
             resultModal.classList.remove('hidden');
             document.body.style.overflow = 'auto';
             examStarted = false;
             enableExamCheats();
+            
+            // Reset exam state completely
+            userAnswers = [];
+            examQuestions = [];
         }
 
         // Import vocabulary from text area
@@ -1163,35 +1039,35 @@
             const text = importData.value.trim();
             const language = importLanguage.value;
             const chapter = importChapter.value;
-
+            
             if (!text) {
                 showNotification('দয়া করে ইম্পোর্ট করার জন্য কিছু টেক্সট লিখুন', 'error');
                 return;
             }
-
+            
             const lines = text.split('\n');
             const vocabularies = JSON.parse(localStorage.getItem('vocabularies')) || [];
             let importedCount = 0;
-
+            
             lines.forEach(line => {
                 const parts = line.split('=');
                 if (parts.length === 2) {
                     const word = parts[0].trim();
                     const meaning = parts[1].trim();
-
+                    
                     if (word && meaning) {
-                        vocabularies.push({
+                        vocabularies.push({ 
                             id: generateId(),
-                            word,
-                            meaning,
-                            language,
-                            chapter
+                            word, 
+                            meaning, 
+                            language, 
+                            chapter 
                         });
                         importedCount++;
                     }
                 }
             });
-
+            
             localStorage.setItem('vocabularies', JSON.stringify(vocabularies));
             showNotification(`${importedCount}টি শব্দ সফলভাবে ইম্পোর্ট করা হয়েছে!`, 'success');
             loadVocabList();
@@ -1205,13 +1081,13 @@
             if (existingNotification) {
                 existingNotification.remove();
             }
-
+            
             const notification = document.createElement('div');
             notification.className = `fixed-notification fixed top-4 right-4 px-4 py-3 rounded-lg shadow-lg text-white font-semibold z-50 fade-in ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}`;
             notification.textContent = message;
-
+            
             document.body.appendChild(notification);
-
+            
             // Remove notification after 3 seconds
             setTimeout(() => {
                 notification.remove();
@@ -1219,5 +1095,4 @@
         }
     </script>
 </body>
-
 </html>
